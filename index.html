@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Indicadores Financeiros</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Plataforma de Indicadores Financeiros</h1>
+            <p class="subtitle">Análise Financeira Completa e Profissional</p>
+        </header>
+
+        <main>
+            <!-- Ciclo Operacional e de Caixa -->
+            <section class="card">
+                <h2>🔄 Ciclo Operacional e de Caixa</h2>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="pme">Prazo Médio de Estocagem (PME) - dias</label>
+                        <input type="number" id="pme" value="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="pmr">Prazo Médio de Recebimento (PMR) - dias</label>
+                        <input type="number" id="pmr" value="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="pmp">Prazo Médio de Pagamento (PMP) - dias</label>
+                        <input type="number" id="pmp" value="0" min="0">
+                    </div>
+                </div>
+                <div class="results">
+                    <div class="result-item">
+                        <span class="label">Ciclo Operacional (PME + PMR):</span>
+                        <span class="value" id="ciclo-operacional">0 dias</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Ciclo de Conversão de Caixa (CO - PMP):</span>
+                        <span class="value" id="ciclo-caixa">0 dias</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Margem de Contribuição e Ponto de Equilíbrio -->
+            <section class="card">
+                <h2>💰 Margem de Contribuição e Ponto de Equilíbrio</h2>
+                <div class="grid-3">
+                    <div class="input-group">
+                        <label for="receita-total">Receita Total (R$)</label>
+                        <input type="number" id="receita-total" value="0" min="0" step="1000">
+                    </div>
+                    <div class="input-group">
+                        <label for="custos-variaveis">Custos Variáveis Totais (R$)</label>
+                        <input type="number" id="custos-variaveis" value="0" min="0" step="1000">
+                    </div>
+                    <div class="input-group">
+                        <label for="custos-fixos">Custos Fixos Totais (R$)</label>
+                        <input type="number" id="custos-fixos" value="0" min="0" step="1000">
+                    </div>
+                </div>
+                <div class="results">
+                    <div class="result-item">
+                        <span class="label">Margem de Contribuição:</span>
+                        <span class="value" id="margem-contribuicao">R$ 0,00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Margem de Contribuição (%):</span>
+                        <span class="value" id="margem-contribuicao-pct">0,00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Ponto de Equilíbrio Contábil:</span>
+                        <span class="value" id="ponto-equilibrio">R$ 0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Análise Marginal e Alavancagem -->
+            <section class="card">
+                <h2>📈 Análise Marginal e Alavancagem</h2>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="lucro-operacional-atual">Lucro Operacional Atual (R$)</label>
+                        <input type="number" id="lucro-operacional-atual" value="0" min="0" step="1000">
+                    </div>
+                    <div class="input-group">
+                        <label for="lucro-operacional-novo">Lucro Operacional Novo (R$)</label>
+                        <input type="number" id="lucro-operacional-novo" value="0" min="0" step="1000">
+                    </div>
+                    <div class="input-group">
+                        <label for="receita-atual">Receita Atual (R$)</label>
+                        <input type="number" id="receita-atual" value="0" min="0" step="1000">
+                    </div>
+                    <div class="input-group">
+                        <label for="receita-nova">Receita Nova (R$)</label>
+                        <input type="number" id="receita-nova" value="0" min="0" step="1000">
+                    </div>
+                </div>
+                <div class="results">
+                    <div class="result-item">
+                        <span class="label">Análise Marginal (%):</span>
+                        <span class="value" id="analise-marginal">0,00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Grau de Alavancagem Operacional (GAO):</span>
+                        <span class="value" id="gao">0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Balanço Patrimonial -->
+            <section class="card">
+                <h2>📋 Balanço Patrimonial</h2>
+                <div class="balance-sheet">
+                    <div class="balance-column">
+                        <h3>Ativo</h3>
+                        <div class="input-group">
+                            <label for="caixa">Caixa (R$)</label>
+                            <input type="number" id="caixa" value="0" min="0" step="1000">
+                        </div>
+                        <div class="input-group">
+                            <label for="estoque">Estoque (R$)</label>
+                            <input type="number" id="estoque" value="0" min="0" step="1000">
+                        </div>
+                        <div class="input-group">
+                            <label for="contas-receber">Contas a Receber (R$)</label>
+                            <input type="number" id="contas-receber" value="0" min="0" step="1000">
+                        </div>
+                        <div class="result-item total">
+                            <span class="label">Ativo Circulante:</span>
+                            <span class="value" id="ativo-circulante">R$ 0,00</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="ativo-nao-circulante">Ativo Não Circulante (R$)</label>
+                            <input type="number" id="ativo-nao-circulante" value="0" min="0" step="1000">
+                        </div>
+                        <div class="result-item total">
+                            <span class="label">Total do Ativo:</span>
+                            <span class="value" id="total-ativo">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="balance-column">
+                        <h3>Passivo e Patrimônio Líquido</h3>
+                        <div class="input-group">
+                            <label for="passivo-circulante">Passivo Circulante (R$)</label>
+                            <input type="number" id="passivo-circulante" value="0" min="0" step="1000">
+                        </div>
+                        <div class="input-group">
+                            <label for="passivo-nao-circulante">Passivo Não Circulante (R$)</label>
+                            <input type="number" id="passivo-nao-circulante" value="0" min="0" step="1000">
+                        </div>
+                        <div class="input-group">
+                            <label for="patrimonio-liquido">Patrimônio Líquido (R$)</label>
+                            <input type="number" id="patrimonio-liquido" value="0" min="0" step="1000">
+                        </div>
+                        <div class="result-item total">
+                            <span class="label">Total do Passivo + PL:</span>
+                            <span class="value" id="total-passivo-pl">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DRE -->
+            <section class="card">
+                <h2>📊 Demonstração do Resultado (DRE)</h2>
+                <div class="dre">
+                    <div class="dre-item">
+                        <span class="label">Receita Total</span>
+                        <span class="value" id="dre-receita">R$ 0,00</span>
+                    </div>
+                    <div class="dre-item">
+                        <span class="label">(-) Custos Variáveis</span>
+                        <span class="value" id="dre-custos-variaveis">R$ 0,00</span>
+                    </div>
+                    <div class="dre-item subtotal">
+                        <span class="label">Lucro Bruto</span>
+                        <span class="value" id="dre-lucro-bruto">R$ 0,00</span>
+                    </div>
+                    <div class="dre-item">
+                        <span class="label">(-) Custos Fixos</span>
+                        <span class="value" id="dre-custos-fixos">R$ 0,00</span>
+                    </div>
+                    <div class="dre-item subtotal">
+                        <span class="label">Lucro Operacional</span>
+                        <span class="value" id="dre-lucro-operacional">R$ 0,00</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="despesas-financeiras">(-) Despesas Financeiras (R$)</label>
+                        <input type="number" id="despesas-financeiras" value="0" min="0" step="1000">
+                    </div>
+                    <div class="dre-item total">
+                        <span class="label">Lucro Líquido</span>
+                        <span class="value" id="dre-lucro-liquido">R$ 0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Índices de Liquidez -->
+            <section class="card">
+                <h2>💧 Índices de Liquidez</h2>
+                <div class="results grid-3">
+                    <div class="result-item">
+                        <span class="label">Liquidez Corrente</span>
+                        <span class="value" id="liquidez-corrente">0,00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Liquidez Seca</span>
+                        <span class="value" id="liquidez-seca">0,00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Liquidez Geral</span>
+                        <span class="value" id="liquidez-geral">0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Índices de Endividamento -->
+            <section class="card">
+                <h2>📉 Índices de Endividamento</h2>
+                <div class="results grid-2">
+                    <div class="result-item">
+                        <span class="label">Endividamento Geral</span>
+                        <span class="value" id="endividamento-geral">0,00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Composição do Endividamento</span>
+                        <span class="value" id="composicao-endividamento">0,00%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Índices de Rentabilidade -->
+            <section class="card">
+                <h2>💎 Índices de Rentabilidade</h2>
+                <div class="results grid-3">
+                    <div class="result-item">
+                        <span class="label">Margem Líquida</span>
+                        <span class="value" id="margem-liquida">0,00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">ROE (Return on Equity)</span>
+                        <span class="value" id="roe">0,00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">ROA (Return on Assets)</span>
+                        <span class="value" id="roa">0,00%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráficos -->
+            <section class="card">
+                <h2>📈 Visualizações</h2>
+                <div class="charts">
+                    <div class="chart-container">
+                        <canvas id="chartCiclos"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartRentabilidade"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartLiquidez"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumo de Indicadores -->
+            <section class="card">
+                <h2>✅ Resumo de Indicadores</h2>
+                <div class="summary-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Indicador</th>
+                                <th>Valor</th>
+                                <th>Meta</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-body">
+                            <!-- Preenchido via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
